@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="PHONETAB">
+  <rect x="9" y="3" width="30" height="42" rx="6" fill="#0b1b34"/>
+  <rect x="13" y="9" width="22" height="26" rx="2" fill="#1f6feb"/>
+  <path d="M17 22l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="19" y="38" width="10" height="3" rx="1.5" fill="#6ea8ff"/>
+</svg>

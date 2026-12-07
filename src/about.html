@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>About PHONETAB Pay Link: A better way to pay™</title>
+  <meta name="description" content="About PHONETAB Pay Link, a non-custodial electronic payment-request service for digital-asset payments.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="PHONETAB Pay Link home">
+    <img src="logo.svg" alt="" width="40" height="40">
+    <span class="brand-text"><span class="wordmark">PHONETAB™</span><span class="service">Pay Link</span></span>
+  </a>
+  <p class="slogan">A better way to pay™</p>
+  <nav><a href="./">Create request</a> <a href="about.html">About</a></nav>
+</header>
+<main class="about">
+  <h1>About PHONETAB Pay Link</h1>
+  <p><strong>PHONETAB Pay Link</strong> is an online electronic payment-request service. It lets a person or business create a payment request for a digital-asset payment (Bitcoin, Ether, Solana, and USDC on Ethereum, Base, and Solana) and share it as a link and QR code. The payer opens the request and pays it from their own wallet, directly to the recipient's wallet.</p>
+
+  <h2>What the service does</h2>
+  <ul>
+    <li>Creates electronic payment requests from a receiving wallet address, asset and network, amount, invoice ID, and memo.</li>
+    <li>Checks the format of the receiving address in the browser before a request is created.</li>
+    <li>Generates a shareable payment-request link and a QR code using open payment-URI standards: BIP-21 (<code>bitcoin:</code>), EIP-681 (<code>ethereum:</code>, including the ERC-20 transfer form used for USDC), and Solana Pay (<code>solana:</code>).</li>
+    <li>Presents the request to the payer under the PHONETAB™ mark, with an <em>Open in wallet</em> button, a QR code, and an optional prompt to the payer's own browser wallet to review and send the payer's own transaction.</li>
+  </ul>
+
+  <h2>Non-custodial by design</h2>
+  <ul>
+    <li>PhoneTab does not hold, custody, receive, pool, or transmit funds or digital assets.</li>
+    <li>PhoneTab never asks for, receives, or stores private keys or seed phrases.</li>
+    <li>PhoneTab does not read wallet balances and offers no trading, exchange, swap, lending, or investment features.</li>
+    <li>Payments move directly wallet to wallet on the relevant blockchain network. PhoneTab is not a party to any payment and cannot reverse, refund, or recover one.</li>
+    <li>Request details are built in your browser and carried in the link's fragment, which browsers do not send to the web server.</li>
+  </ul>
+
+  <h2>Terms of use (summary)</h2>
+  <ul>
+    <li>You are responsible for the receiving address you enter and for checking every request before you pay it. Address-format checks catch typos; they cannot confirm who owns an address.</li>
+    <li>Blockchain transactions are generally irreversible. Network fees are set by the network and your wallet.</li>
+    <li>The service is provided "as is" without warranties. PhoneTab is not a bank, money transmitter, exchange, or custodian, and does not give legal, tax, or financial advice.</li>
+    <li>You are responsible for complying with the laws that apply to your payments and your business.</li>
+  </ul>
+
+  <h2>Who provides it</h2>
+  <p>PhoneTab is a service of Cornerstone Crypto, LLC. PHONETAB™ and A better way to pay™ are unregistered trademarks claimed by Cornerstone Crypto, LLC.</p>
+  <p><a class="btn primary" href="./">Create a payment request</a></p>
+</main>
+<footer class="site-footer">
+  <p><strong>PhoneTab is a service of Cornerstone Crypto, LLC.</strong></p>
+  <p class="disclaimer">PhoneTab Pay Link is a non-custodial payment-request tool. PhoneTab does not hold, custody, receive, or transmit funds. Payments go directly wallet to wallet.</p>
+  <p class="build">Build: __BUILD_STAMP__</p>
+</footer>
+</body>
+</html>

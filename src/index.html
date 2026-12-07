@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>PHONETAB Pay Link: A better way to pay™</title>
+  <meta name="description" content="PHONETAB Pay Link creates shareable payment requests and QR codes for crypto payments. Non-custodial: payments go directly wallet to wallet.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="PHONETAB Pay Link home">
+    <img src="logo.svg" alt="" width="40" height="40">
+    <span class="brand-text"><span class="wordmark">PHONETAB™</span><span class="service">Pay Link</span></span>
+  </a>
+  <p class="slogan">A better way to pay™</p>
+  <nav><a href="./">Create request</a> <a href="about.html">About</a></nav>
+</header>
+
+<main>
+  <noscript><p class="notice warn">PHONETAB Pay Link needs JavaScript to build payment requests in your browser.</p></noscript>
+
+  <!-- MERCHANT VIEW -->
+  <section id="view-create" hidden>
+    <h1>Create a payment request</h1>
+    <p class="lead">Enter where you want to be paid. We build a standard payment link and QR code in your browser. Nothing is sent to a server, and PhoneTab never touches the funds.</p>
+    <form id="form" novalidate autocomplete="off">
+      <label for="asset">Asset and network</label>
+      <select id="asset" name="asset"></select>
+
+      <label for="address">Your receiving wallet address</label>
+      <input id="address" name="address" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Paste your public receiving address">
+      <p class="hint" id="address-hint">Public address only. Never enter a private key or seed phrase.</p>
+      <p class="err" id="address-err" role="alert"></p>
+
+      <div class="row">
+        <div>
+          <label for="amount">Amount <span class="opt">(optional)</span></label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="e.g. 0.015">
+          <p class="err" id="amount-err" role="alert"></p>
+        </div>
+        <div>
+          <label for="invoice">Invoice ID <span class="opt">(optional)</span></label>
+          <input id="invoice" name="invoice" type="text" maxlength="40" placeholder="INV-1001">
+        </div>
+      </div>
+
+      <label for="label">Payee name <span class="opt">(optional)</span></label>
+      <input id="label" name="label" type="text" maxlength="60" placeholder="Your business or name">
+
+      <label for="memo">Memo <span class="opt">(optional)</span></label>
+      <input id="memo" name="memo" type="text" maxlength="140" placeholder="What the payment is for">
+      <p class="hint">Invoice ID and memo appear in the request. For Solana they are also written on-chain by the payer's wallet, so they are public. EIP-681 (Ethereum/Base) has no memo field, so they stay in the request page only.</p>
+
+      <button type="submit" class="primary" id="generate">Generate payment request</button>
+    </form>
+
+    <section id="result" hidden aria-live="polite">
+      <h2>Your payment request</h2>
+      <p class="notice warn" id="result-warning" hidden></p>
+      <div class="result-grid">
+        <div id="qr-create" class="qr-box"></div>
+        <div>
+          <label for="share-link">Shareable link</label>
+          <input id="share-link" type="text" readonly>
+          <div class="btn-row">
+            <button type="button" id="copy-link">Copy link</button>
+            <a class="btn" id="open-payer" href="#">Open payer view</a>
+          </div>
+          <label for="uri-out">Wallet payment URI</label>
+          <input id="uri-out" type="text" readonly>
+          <div class="btn-row"><button type="button" id="copy-uri">Copy URI</button></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- PAYER VIEW -->
+  <section id="view-pay" hidden>
+    <div class="pay-card">
+      <div class="pay-head">
+        <img src="logo.svg" alt="" width="44" height="44">
+        <div>
+          <div class="wordmark">PHONETAB™ <span class="service">Pay Link</span></div>
+          <div class="slogan-sm">A better way to pay™</div>
+        </div>
+      </div>
+      <h1>Payment request</h1>
+      <p class="notice err-box" id="pay-error" hidden></p>
+      <div id="pay-body" hidden>
+        <dl class="facts">
+          <dt>Pay to</dt><dd id="p-label">-</dd>
+          <dt>Amount</dt><dd id="p-amount" class="big">-</dd>
+          <dt>Network</dt><dd id="p-network">-</dd>
+          <dt>Invoice</dt><dd id="p-invoice">-</dd>
+          <dt>Memo</dt><dd id="p-memo">-</dd>
+          <dt>Receiving address</dt><dd id="p-address" class="addr"></dd>
+        </dl>
+        <p class="notice warn" id="p-warning" hidden></p>
+        <div id="qr-pay" class="qr-box center"></div>
+        <div class="btn-row center">
+          <a class="btn primary" id="open-wallet" href="#">Open in wallet</a>
+          <button type="button" id="connect-wallet" hidden>Pay with browser wallet</button>
+        </div>
+        <div class="btn-row center">
+          <button type="button" id="copy-address">Copy address</button>
+          <button type="button" id="copy-amount">Copy amount</button>
+          <button type="button" id="copy-pay-uri">Copy payment URI</button>
+        </div>
+        <p class="status" id="pay-status" role="status"></p>
+        <p class="notice">Check the network, amount, and address in your wallet before you confirm. Payments are sent by you, from your own wallet, directly to the receiving address above. Blockchain payments are generally irreversible.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>PhoneTab is a service of Cornerstone Crypto, LLC.</strong></p>
+  <p class="disclaimer">PhoneTab Pay Link is a non-custodial payment-request tool. PhoneTab does not hold, custody, receive, or transmit funds, and never has access to private keys or seed phrases. Payments go directly wallet to wallet; PhoneTab is not a party to any payment and cannot reverse or recover one. PhoneTab does not provide trading, exchange, or investment services.</p>
+  <p class="build">Build: <span id="build-stamp">__BUILD_STAMP__</span> · <a href="about.html">About &amp; terms</a></p>
+  <p class="tm">PHONETAB™ and A better way to pay™ are unregistered trademarks claimed by Cornerstone Crypto, LLC.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
